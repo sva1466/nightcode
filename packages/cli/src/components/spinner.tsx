@@ -1,8 +1,14 @@
 import "opentui-spinner/react";
+import { Mode } from "@nightcode/database/enums";
 import { useTheme } from "../providers/theme";
 
-export function Spinner() {
-  const { colors } = useTheme();
+type Props = {
+  mode?: Mode;
+};
 
-  return <spinner name="pipe" color={colors.primary} />;
+export function Spinner({mode = Mode.BUILD}: Props) {
+  const { colors } = useTheme();
+  const activeColor = mode === Mode.PLAN ? colors.planMode : colors.primary;
+
+  return <spinner name="pipe" color={activeColor} />;
 }
